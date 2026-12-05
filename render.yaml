@@ -1,0 +1,24 @@
+databases:
+  - name: student-info-db
+    databaseName: student_information_db
+    user: django_user
+    plan: free
+
+services:
+  - type: web
+    name: student-information-system
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn student_information_system.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: student-info-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"

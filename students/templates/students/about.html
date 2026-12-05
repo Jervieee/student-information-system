@@ -1,0 +1,47 @@
+{% extends 'students/base.html' %}
+
+{% block title %}About | Student Management System{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    <div class="mb-4">
+        <span class="pill-badge mb-3">About System</span>
+        <h1 class="fw-bold display-6 mb-2">Welcome to the <span class="gradient-text">About Page.</span></h1>
+        <p class="text-muted" style="max-width: 720px;">
+            Built for <strong>Elective 4 &mdash; Module 8 (Developing a CRUD Web Application Using Django)</strong>, this system uses Django ORM, PostgreSQL, Django Crispy Forms with Bootstrap 5, CSRF protection, custom validation, filtering, and pagination.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="glass-subcard p-4 h-100">
+                <div class="id-chip mb-2">CRUD</div>
+                <h5 class="fw-bold">Students &amp; Teachers</h5>
+                <p class="small text-muted mb-0">Complete Create, Read, Update, and Delete workflows with confirmation pages and flash messages.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-subcard p-4 h-100">
+                <div class="id-chip mb-2">ORM + Forms</div>
+                <h5 class="fw-bold">Crispy Validation</h5>
+                <p class="small text-muted mb-0">Django ModelForms with unique ID/email checks, year-level range (1&ndash;4), and CSRF security.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-subcard p-4 h-100">
+                <div class="id-chip mb-2">UX</div>
+                <h5 class="fw-bold">Filter &amp; Pagination</h5>
+                <p class="small text-muted mb-0">Filter by course, year level, or department with multi-page navigation and pastel glass UI.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top border-secondary-subtle">
+        <span class="small text-muted">Tracking <strong>{{ student_count }}</strong> students and <strong>{{ teacher_count }}</strong> teachers in PostgreSQL.</span>
+        <div class="d-flex gap-2">
+            <a href="{% url 'student_list' %}" class="btn btn-purple btn-sm">View Students</a>
+            <a href="{% url 'teacher_list' %}" class="btn btn-glass btn-sm">View Teachers</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

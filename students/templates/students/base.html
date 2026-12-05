@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-1: #f5ecff;
+            --bg-2: #e7d4ff;
+            --bg-3: #d9c2ff;
+            --bg-4: #f2e6ff;
+            --glass-bg: rgba(255, 255, 255, 0.48);
+            --glass-bg-strong: rgba(255, 255, 255, 0.68);
+            --glass-border: rgba(255, 255, 255, 0.78);
+            --glass-shadow: 0 20px 50px rgba(108, 69, 178, 0.16), 0 4px 16px rgba(139, 92, 246, 0.08);
+            --accent: #7c52d9;
+            --accent-deep: #5b34b0;
+            --text-main: #2d1b4e;
+            --text-muted: #645184;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-main);
+            background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 38%, var(--bg-3) 72%, var(--bg-4) 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.75;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            top: -110px;
+            left: -90px;
+            background: radial-gradient(circle, #c89eff 0%, rgba(200, 158, 255, 0) 70%);
+        }
+
+        .orb-2 {
+            width: 460px;
+            height: 460px;
+            bottom: -140px;
+            right: -100px;
+            background: radial-gradient(circle, #b589ff 0%, rgba(181, 137, 255, 0) 70%);
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            top: 42%;
+            left: 55%;
+            background: radial-gradient(circle, #f3b8ff 0%, rgba(243, 184, 255, 0) 72%);
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 24px 18px 36px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-navbar {
+            background: var(--glass-bg-strong);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 12px 20px;
+            margin-bottom: 26px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo:hover {
+            color: var(--accent-deep);
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #9d74f7 0%, #7c52d9 100%);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 0.9rem;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(124, 82, 217, 0.3);
+        }
+
+        .glass-nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 8px 15px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .glass-nav-link:hover {
+            color: var(--accent-deep);
+            background: rgba(255, 255, 255, 0.65);
+            border-color: rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-nav-link.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #9166ee 0%, #7448d1 100%);
+            box-shadow: 0 8px 18px rgba(124, 82, 217, 0.28);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            padding: 28px;
+        }
+
+        .glass-subcard {
+            background: rgba(255, 255, 255, 0.56);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 18px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--accent-deep);
+            background: rgba(255, 255, 255, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .btn-purple {
+            color: #ffffff;
+            background: linear-gradient(135deg, #9166ee 0%, #7145ce 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 9px 18px;
+            box-shadow: 0 8px 20px rgba(124, 82, 217, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-purple:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(124, 82, 217, 0.36);
+        }
+
+        .btn-glass {
+            color: var(--accent-deep);
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 9px 18px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-glass:hover {
+            color: var(--accent-deep);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .table-glass-wrap {
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-glass {
+            margin-bottom: 0;
+            --bs-table-bg: transparent;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.65);
+            --bs-table-border-color: rgba(124, 82, 217, 0.12);
+        }
+
+        .table-glass thead th {
+            background: linear-gradient(135deg, rgba(147, 102, 238, 0.16), rgba(196, 165, 255, 0.24));
+            color: var(--accent-deep);
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(124, 82, 217, 0.16);
+        }
+
+        .table-glass tbody td {
+            padding: 13px 16px;
+            vertical-align: middle;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .id-chip {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--accent-deep);
+            background: rgba(139, 92, 246, 0.14);
+            white-space: nowrap;
+        }
+
+        .course-pill {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #5b34b0;
+            background: rgba(167, 139, 250, 0.24);
+            border: 1px solid rgba(139, 92, 246, 0.22);
+        }
+
+        .avatar-chip {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: inline-grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, #a78bfa 0%, #7c52d9 100%);
+            flex-shrink: 0;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1px solid rgba(124, 82, 217, 0.22);
+            background-color: rgba(255, 255, 255, 0.78);
+            color: var(--text-main);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 0.22rem rgba(139, 92, 246, 0.18);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .pagination .page-link {
+            border-radius: 10px;
+            margin: 0 3px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.62);
+            color: var(--accent-deep);
+            font-weight: 600;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #9166ee 0%, #7448d1 100%);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(124, 82, 217, 0.28);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            background: rgba(255, 255, 255, 0.35);
+            color: #9e8cb8;
+        }
+
+        .glass-footer {
+            margin-top: auto;
+            padding: 16px 22px;
+            background: var(--glass-bg-strong);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="page-shell">
+        <header>
+            <nav class="navbar navbar-expand-md glass-navbar">
+                <div class="container-fluid px-0">
+                    <a href="{% url 'home' %}" class="brand-logo">
+                        <span class="brand-badge">SM</span>
+                        <span>Student Management System</span>
+                    </a>
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-end mt-2 mt-md-0" id="mainNav">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            {% if user.is_authenticated %}
+                            <a href="{% url 'home' %}" class="glass-nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+                            <a href="{% url 'student_list' %}" class="glass-nav-link {% if active_page == 'list' %}active{% endif %}">Students</a>
+                            <a href="{% url 'teacher_list' %}" class="glass-nav-link {% if active_page == 'teachers' %}active{% endif %}">Teachers</a>
+                            <a href="{% url 'about' %}" class="glass-nav-link {% if active_page == 'about' %}active{% endif %}">About</a>
+                            <span class="pill-badge ms-md-2">{{ user.first_name|default:user.username }}</span>
+                            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-glass btn-sm">Logout</button>
+                            </form>
+                            {% else %}
+                            <a href="{% url 'login' %}" class="glass-nav-link {% if active_page == 'login' %}active{% endif %}">Login</a>
+                            <a href="{% url 'register' %}" class="glass-nav-link {% if active_page == 'register' %}active{% endif %}">Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="mb-4">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'success' }} alert-dismissible fade show rounded-4 border-0 shadow-sm mb-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="glass-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>&copy; 2026 Student &amp; Teacher Management System</span>
+            <span>Elective 4 &middot; Module 8 CRUD &middot; Django &amp; PostgreSQL</span>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

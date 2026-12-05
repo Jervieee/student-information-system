@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Teacher | Student Management System{% endblock %}
+
+{% block content %}
+<section class="glass-card mx-auto" style="max-width: 600px;">
+    <span class="pill-badge mb-3 text-danger">Confirm Deletion</span>
+    <h2 class="fw-bold mb-2">Delete Teacher Record?</h2>
+    <p class="text-muted mb-4">
+        Are you sure you want to delete <strong>{{ teacher.teacher_id }} &mdash; {{ teacher.name }}</strong>? This action cannot be undone.
+    </p>
+
+    <div class="glass-subcard p-3 mb-4 small">
+        <div><strong>Teacher ID:</strong> {{ teacher.teacher_id }}</div>
+        <div><strong>Name:</strong> {{ teacher.name }}</div>
+        <div><strong>Department:</strong> {{ teacher.department }}</div>
+        <div><strong>Subject:</strong> {{ teacher.subject }}</div>
+        <div><strong>Email:</strong> {{ teacher.email }}</div>
+    </div>
+
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger rounded-3 px-4 fw-semibold">Yes, Delete</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-glass">Cancel</a>
+    </form>
+</section>
+{% endblock %}

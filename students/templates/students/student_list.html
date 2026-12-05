@@ -1,0 +1,132 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student List | Student Management System{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="pill-badge mb-2">{{ total_count }} Student{{ total_count|pluralize }} Found</span>
+            <h2 class="fw-bold mb-1">Student List</h2>
+            <p class="text-muted small mb-0">Create, filter, paginate, update, and delete student records in PostgreSQL.</p>
+        </div>
+        <a href="{% url 'student_create' %}" class="btn btn-purple">+ Add Student</a>
+    </div>
+
+    <!-- Filter & Search Form -->
+    <form method="get" class="glass-subcard p-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="studentSearch" class="form-label small mb-1">Search</label>
+                <input type="text" id="studentSearch" name="q" value="{{ query }}" class="form-control" placeholder="ID, name, email, course...">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label for="courseFilter" class="form-label small mb-1">Filter by Course</label>
+                <select id="courseFilter" name="course" class="form-select">
+                    <option value="">All Courses</option>
+                    {% for c in courses %}
+                    <option value="{{ c }}" {% if selected_course == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-2">
+                <label for="yearFilter" class="form-label small mb-1">Year Level</label>
+                <select id="yearFilter" name="year_level" class="form-select">
+                    <option value="">All Years</option>
+                    {% for yr in year_levels %}
+                    <option value="{{ yr }}" {% if selected_year == yr|stringformat:'s' %}selected{% endif %}>Year {{ yr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-purple flex-grow-1">Filter</button>
+                <a href="{% url 'student_list' %}" class="btn btn-glass">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Student Table -->
+    <div class="table-glass-wrap">
+        <div class="table-responsive">
+            <table class="table table-hover table-glass">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Year Level</th>
+                        <th>Email</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in page_obj %}
+                    <tr>
+                        <td><span class="id-chip">{{ student.student_id }}</span></td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2 fw-semibold">
+                                <span class="avatar-chip">{{ student.name|slice:":1"|upper }}</span>
+                                <span>{{ student.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ student.age }}</td>
+                        <td><span class="course-pill">{{ student.course }}</span></td>
+                        <td>Year {{ student.year_level }}</td>
+                        <td class="text-muted small">{{ student.email }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'student_update' student.pk %}" class="btn btn-sm btn-outline-primary rounded-3 me-1">Edit</a>
+                            <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger rounded-3">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted fw-semibold">No student found!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav aria-label="Student pagination" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+        <span class="small text-muted">
+            Page <strong>{{ page_obj.number }}</strong> of <strong>{{ page_obj.paginator.num_pages }}</strong>
+        </span>
+        <ul class="pagination mb-0">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_course %}&course={{ selected_course|urlencode }}{% endif %}{% if selected_year %}&year_level={{ selected_year|urlencode }}{% endif %}">&laquo; First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_course %}&course={{ selected_course|urlencode }}{% endif %}{% if selected_year %}&year_level={{ selected_year|urlencode }}{% endif %}">Prev</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">&laquo; First</span></li>
+            <li class="page-item disabled"><span class="page-link">Prev</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_course %}&course={{ selected_course|urlencode }}{% endif %}{% if selected_year %}&year_level={{ selected_year|urlencode }}{% endif %}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_course %}&course={{ selected_course|urlencode }}{% endif %}{% if selected_year %}&year_level={{ selected_year|urlencode }}{% endif %}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_course %}&course={{ selected_course|urlencode }}{% endif %}{% if selected_year %}&year_level={{ selected_year|urlencode }}{% endif %}">Last &raquo;</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">Next</span></li>
+            <li class="page-item disabled"><span class="page-link">Last &raquo;</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

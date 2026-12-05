@@ -1,0 +1,30 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login | Student Management System{% endblock %}
+
+{% block content %}
+<section class="glass-card mx-auto" style="max-width: 500px;">
+    <div class="text-center mb-4">
+        <span class="pill-badge mb-2">Welcome Back</span>
+        <h2 class="fw-bold mb-1">Sign In</h2>
+        <p class="text-muted small mb-0">Log in to manage Student and Teacher records.</p>
+    </div>
+
+    <form method="post" novalidate class="glass-subcard p-4">
+        {% csrf_token %}
+        {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        {{ form|crispy }}
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-purple py-2">Login</button>
+        </div>
+    </form>
+
+    <p class="text-center small text-muted mt-3 mb-0">
+        Don&rsquo;t have an account yet?
+        <a href="{% url 'register' %}" class="fw-semibold text-decoration-none" style="color: var(--accent-deep);">Register here</a>
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Home | Student Management System{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    <div class="mb-4">
+        <span class="pill-badge mb-3">Elective 4 &middot; Module 8 CRUD</span>
+        <h1 class="fw-bold display-6 mb-2">Welcome to the <span class="gradient-text">Student Management System</span></h1>
+        <p class="text-muted mb-4" style="max-width: 680px;">
+            Manage both <strong>Student</strong> and <strong>Teacher</strong> records with full Create, Read, Update, and Delete (CRUD) operations, search &amp; filtering, pagination, and PostgreSQL persistence.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'student_list' %}" class="btn btn-purple">Manage Students &rarr;</a>
+            <a href="{% url 'teacher_list' %}" class="btn btn-purple">Manage Teachers &rarr;</a>
+            <a href="{% url 'student_create' %}" class="btn btn-glass">+ Add Student</a>
+            <a href="{% url 'teacher_create' %}" class="btn btn-glass">+ Add Teacher</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-sm-6 col-lg-3">
+            <div class="glass-subcard p-4 h-100">
+                <div class="text-uppercase small fw-bold text-muted">Students</div>
+                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ student_count }}</div>
+                <div class="small text-muted">Enrolled records</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="glass-subcard p-4 h-100">
+                <div class="text-uppercase small fw-bold text-muted">Teachers</div>
+                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ teacher_count }}</div>
+                <div class="small text-muted">Faculty records</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="glass-subcard p-4 h-100">
+                <div class="text-uppercase small fw-bold text-muted">Courses</div>
+                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ course_count }}</div>
+                <div class="small text-muted">Distinct student programs</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="glass-subcard p-4 h-100">
+                <div class="text-uppercase small fw-bold text-muted">Departments</div>
+                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ department_count }}</div>
+                <div class="small text-muted">Active faculty departments</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
