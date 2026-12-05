@@ -1,27 +1,34 @@
 {% extends 'students/base.html' %}
 
-{% block title %}Teacher List | Student Management System{% endblock %}
+{% block title %}Teachers | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card">
+<section class="it-panel">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// DIRECTORY :: TEACHERS_TABLE</span>
+        </div>
+        <span class="tech-tag">{{ total_count }} RECORD{{ total_count|pluralize|upper }}</span>
+    </div>
+
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="pill-badge mb-2">{{ total_count }} Teacher{{ total_count|pluralize }} Found</span>
-            <h2 class="fw-bold mb-1">Teacher List</h2>
-            <p class="text-muted small mb-0">Create, filter, paginate, update, and delete teacher records in PostgreSQL.</p>
+            <h2 class="fw-bold mb-1">Teacher Directory</h2>
+            <p class="text-muted small mb-0">Query, filter, paginate, and manage IT Department faculty records.</p>
         </div>
-        <a href="{% url 'teacher_create' %}" class="btn btn-purple">+ Add Teacher</a>
+        <a href="{% url 'teacher_create' %}" class="btn btn-mono-primary">+ Add Teacher</a>
     </div>
 
     <!-- Filter & Search Form -->
-    <form method="get" class="glass-subcard p-3 mb-4">
+    <form method="get" class="it-subpanel p-3 mb-4">
         <div class="row g-2 align-items-end">
             <div class="col-md-5">
-                <label for="teacherSearch" class="form-label small mb-1">Search</label>
+                <label for="teacherSearch" class="form-label mb-1">Search</label>
                 <input type="text" id="teacherSearch" name="q" value="{{ query }}" class="form-control" placeholder="ID, name, subject, email...">
             </div>
             <div class="col-md-4">
-                <label for="departmentFilter" class="form-label small mb-1">Filter by Department</label>
+                <label for="departmentFilter" class="form-label mb-1">Department</label>
                 <select id="departmentFilter" name="department" class="form-select">
                     <option value="">All Departments</option>
                     {% for dept in departments %}
@@ -30,16 +37,16 @@
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-purple flex-grow-1">Filter</button>
-                <a href="{% url 'teacher_list' %}" class="btn btn-glass">Reset</a>
+                <button type="submit" class="btn btn-mono-primary flex-grow-1">Filter</button>
+                <a href="{% url 'teacher_list' %}" class="btn btn-mono-ghost">Reset</a>
             </div>
         </div>
     </form>
 
     <!-- Teacher Table -->
-    <div class="table-glass-wrap">
+    <div class="table-it-wrap">
         <div class="table-responsive">
-            <table class="table table-hover table-glass">
+            <table class="table table-hover table-it">
                 <thead>
                     <tr>
                         <th>Teacher ID</th>
@@ -56,23 +63,23 @@
                     <tr>
                         <td><span class="id-chip">{{ teacher.teacher_id }}</span></td>
                         <td>
-                            <div class="d-flex align-items-center gap-2 fw-semibold">
+                            <div class="d-flex align-items-center gap-2 fw-semibold text-white">
                                 <span class="avatar-chip">{{ teacher.name|slice:":1"|upper }}</span>
                                 <span>{{ teacher.name }}</span>
                             </div>
                         </td>
-                        <td>{{ teacher.age }}</td>
+                        <td class="mono">{{ teacher.age }}</td>
                         <td><span class="course-pill">{{ teacher.department }}</span></td>
                         <td>{{ teacher.subject }}</td>
-                        <td class="text-muted small">{{ teacher.email }}</td>
+                        <td class="text-muted small mono">{{ teacher.email }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-sm btn-outline-primary rounded-3 me-1">Edit</a>
-                            <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-sm btn-outline-danger rounded-3">Delete</a>
+                            <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-mono-edit me-1">Edit</a>
+                            <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-mono-delete">Delete</a>
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="7" class="text-center py-4 text-muted fw-semibold">No teacher found!</td>
+                        <td colspan="7" class="text-center py-4 text-muted mono">NO_RECORDS_FOUND</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -83,8 +90,8 @@
     <!-- Pagination -->
     {% if page_obj.paginator.num_pages > 1 %}
     <nav aria-label="Teacher pagination" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
-        <span class="small text-muted">
-            Page <strong>{{ page_obj.number }}</strong> of <strong>{{ page_obj.paginator.num_pages }}</strong>
+        <span class="mono small text-muted">
+            PAGE <strong class="text-white">{{ page_obj.number }}</strong> / <strong class="text-white">{{ page_obj.paginator.num_pages }}</strong>
         </span>
         <ul class="pagination mb-0">
             {% if page_obj.has_previous %}

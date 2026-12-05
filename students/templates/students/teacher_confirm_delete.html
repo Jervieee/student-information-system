@@ -1,27 +1,34 @@
 {% extends 'students/base.html' %}
 
-{% block title %}Delete Teacher | Student Management System{% endblock %}
+{% block title %}Delete Teacher | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card mx-auto" style="max-width: 600px;">
-    <span class="pill-badge mb-3 text-danger">Confirm Deletion</span>
+<section class="it-panel mx-auto" style="max-width: 600px;">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// TEACHER_RECORD :: CONFIRM_DELETE</span>
+        </div>
+        <span class="tech-tag">ACTION::DESTRUCTIVE</span>
+    </div>
+
     <h2 class="fw-bold mb-2">Delete Teacher Record?</h2>
     <p class="text-muted mb-4">
-        Are you sure you want to delete <strong>{{ teacher.teacher_id }} &mdash; {{ teacher.name }}</strong>? This action cannot be undone.
+        Confirm permanent removal of <strong class="text-white">{{ teacher.teacher_id }} &mdash; {{ teacher.name }}</strong> from PostgreSQL. This action cannot be undone.
     </p>
 
-    <div class="glass-subcard p-3 mb-4 small">
-        <div><strong>Teacher ID:</strong> {{ teacher.teacher_id }}</div>
-        <div><strong>Name:</strong> {{ teacher.name }}</div>
-        <div><strong>Department:</strong> {{ teacher.department }}</div>
-        <div><strong>Subject:</strong> {{ teacher.subject }}</div>
-        <div><strong>Email:</strong> {{ teacher.email }}</div>
+    <div class="it-subpanel p-3 mb-4 small mono">
+        <div class="mb-1"><span class="text-muted">TEACHER_ID:</span> <span class="text-white">{{ teacher.teacher_id }}</span></div>
+        <div class="mb-1"><span class="text-muted">FULL_NAME:</span> <span class="text-white">{{ teacher.name }}</span></div>
+        <div class="mb-1"><span class="text-muted">DEPARTMENT:</span> <span class="text-white">{{ teacher.department }}</span></div>
+        <div class="mb-1"><span class="text-muted">SUBJECT:</span> <span class="text-white">{{ teacher.subject }}</span></div>
+        <div><span class="text-muted">EMAIL:</span> <span class="text-white">{{ teacher.email }}</span></div>
     </div>
 
     <form method="post" class="d-flex gap-2">
         {% csrf_token %}
-        <button type="submit" class="btn btn-danger rounded-3 px-4 fw-semibold">Yes, Delete</button>
-        <a href="{% url 'teacher_list' %}" class="btn btn-glass">Cancel</a>
+        <button type="submit" class="btn btn-mono-primary">Confirm Delete</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-mono-ghost">Cancel</a>
     </form>
 </section>
 {% endblock %}

@@ -1,27 +1,35 @@
 {% extends 'students/base.html' %}
-{% load crispy_forms_tags %}
+{% load crispy_forms_tags static %}
 
-{% block title %}Register | Student Management System{% endblock %}
+{% block title %}Register | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card mx-auto" style="max-width: 560px;">
-    <div class="text-center mb-4">
-        <span class="pill-badge mb-2">Create Account</span>
-        <h2 class="fw-bold mb-1">Register</h2>
-        <p class="text-muted small mb-0">Create a new account to access the Student Management System.</p>
+<section class="it-panel mx-auto" style="max-width: 560px;">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// AUTH_GATEWAY :: REGISTER</span>
+        </div>
+        <span class="tech-tag">NEW_USER</span>
     </div>
 
-    <form method="post" novalidate class="glass-subcard p-4">
+    <div class="text-center mb-4">
+        <img src="{% static 'students/images/it_dept_logo.jpg' %}" alt="IT Department Student Management System Logo" class="emblem-hero mb-3">
+        <h2 class="fw-bold mb-1">Create Account</h2>
+        <p class="text-muted small mb-0">Register credentials for the IT Department portal.</p>
+    </div>
+
+    <form method="post" novalidate class="it-subpanel p-4">
         {% csrf_token %}
         {{ form|crispy }}
         <div class="d-grid mt-4">
-            <button type="submit" class="btn btn-purple py-2">Create Account</button>
+            <button type="submit" class="btn btn-mono-primary py-2">Register Account &rarr;</button>
         </div>
     </form>
 
     <p class="text-center small text-muted mt-3 mb-0">
-        Already have an account?
-        <a href="{% url 'login' %}" class="fw-semibold text-decoration-none" style="color: var(--accent-deep);">Login here</a>
+        Already registered?
+        <a href="{% url 'login' %}" class="fw-semibold text-white text-decoration-none border-bottom border-secondary pb-1">Sign in here</a>
     </p>
 </section>
 {% endblock %}

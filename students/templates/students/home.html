@@ -1,50 +1,69 @@
 {% extends 'students/base.html' %}
+{% load static %}
 
-{% block title %}Home | Student Management System{% endblock %}
+{% block title %}Dashboard | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card">
-    <div class="mb-4">
-        <span class="pill-badge mb-3">Elective 4 &middot; Module 8 CRUD</span>
-        <h1 class="fw-bold display-6 mb-2">Welcome to the <span class="gradient-text">Student Management System</span></h1>
-        <p class="text-muted mb-4" style="max-width: 680px;">
-            Manage both <strong>Student</strong> and <strong>Teacher</strong> records with full Create, Read, Update, and Delete (CRUD) operations, search &amp; filtering, pagination, and PostgreSQL persistence.
-        </p>
+<section class="it-panel">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2 text-uppercase" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// IT_DEPT :: SYSTEM_DASHBOARD</span>
+        </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="{% url 'student_list' %}" class="btn btn-purple">Manage Students &rarr;</a>
-            <a href="{% url 'teacher_list' %}" class="btn btn-purple">Manage Teachers &rarr;</a>
-            <a href="{% url 'student_create' %}" class="btn btn-glass">+ Add Student</a>
-            <a href="{% url 'teacher_create' %}" class="btn btn-glass">+ Add Teacher</a>
+            <span class="tech-tag"><span class="status-dot"></span>DB::POSTGRESQL</span>
+            <span class="tech-tag">CRUD::ACTIVE</span>
         </div>
     </div>
 
-    <div class="row g-3 mt-2">
+    <div class="row align-items-center g-4 mb-4">
+        <div class="col-md-auto text-center text-md-start">
+            <img src="{% static 'students/images/it_dept_logo.jpg' %}" alt="IT Department Emblem" class="emblem-hero" style="width: 108px; height: 108px;">
+        </div>
+        <div class="col">
+            <span class="tech-tag mb-2">Elective 4 &middot; Module 08</span>
+            <h1 class="fw-bold display-6 mb-2">
+                IT Department <span class="silver-gradient-text">Student Management System</span>
+            </h1>
+            <p class="text-muted mb-3" style="max-width: 680px;">
+                Centralized command portal for managing <strong>Student</strong> and <strong>Teacher</strong> database records with full CRUD operations, server-side validation, multi-filter queries, and pagination.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'student_list' %}" class="btn btn-mono-primary">Manage Students &rarr;</a>
+                <a href="{% url 'teacher_list' %}" class="btn btn-mono-primary">Manage Teachers &rarr;</a>
+                <a href="{% url 'student_create' %}" class="btn btn-mono-ghost">+ New Student</a>
+                <a href="{% url 'teacher_create' %}" class="btn btn-mono-ghost">+ New Teacher</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
         <div class="col-sm-6 col-lg-3">
-            <div class="glass-subcard p-4 h-100">
-                <div class="text-uppercase small fw-bold text-muted">Students</div>
-                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ student_count }}</div>
-                <div class="small text-muted">Enrolled records</div>
+            <div class="it-subpanel it-subpanel-hover p-4 h-100">
+                <div class="mono text-uppercase small text-muted">01 // STUDENTS</div>
+                <div class="mono fs-1 fw-bold mt-2 text-white">{{ student_count }}</div>
+                <div class="small text-muted">Active student records</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-            <div class="glass-subcard p-4 h-100">
-                <div class="text-uppercase small fw-bold text-muted">Teachers</div>
-                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ teacher_count }}</div>
-                <div class="small text-muted">Faculty records</div>
+            <div class="it-subpanel it-subpanel-hover p-4 h-100">
+                <div class="mono text-uppercase small text-muted">02 // TEACHERS</div>
+                <div class="mono fs-1 fw-bold mt-2 text-white">{{ teacher_count }}</div>
+                <div class="small text-muted">Registered faculty members</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-            <div class="glass-subcard p-4 h-100">
-                <div class="text-uppercase small fw-bold text-muted">Courses</div>
-                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ course_count }}</div>
-                <div class="small text-muted">Distinct student programs</div>
+            <div class="it-subpanel it-subpanel-hover p-4 h-100">
+                <div class="mono text-uppercase small text-muted">03 // PROGRAMS</div>
+                <div class="mono fs-1 fw-bold mt-2 text-white">{{ course_count }}</div>
+                <div class="small text-muted">Distinct IT/CS courses</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-            <div class="glass-subcard p-4 h-100">
-                <div class="text-uppercase small fw-bold text-muted">Departments</div>
-                <div class="fs-2 fw-bold mt-1" style="color: var(--accent-deep);">{{ department_count }}</div>
-                <div class="small text-muted">Active faculty departments</div>
+            <div class="it-subpanel it-subpanel-hover p-4 h-100">
+                <div class="mono text-uppercase small text-muted">04 // DEPTS</div>
+                <div class="mono fs-1 fw-bold mt-2 text-white">{{ department_count }}</div>
+                <div class="small text-muted">Active academic divisions</div>
             </div>
         </div>
     </div>

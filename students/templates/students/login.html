@@ -1,30 +1,38 @@
 {% extends 'students/base.html' %}
-{% load crispy_forms_tags %}
+{% load crispy_forms_tags static %}
 
-{% block title %}Login | Student Management System{% endblock %}
+{% block title %}Login | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card mx-auto" style="max-width: 500px;">
-    <div class="text-center mb-4">
-        <span class="pill-badge mb-2">Welcome Back</span>
-        <h2 class="fw-bold mb-1">Sign In</h2>
-        <p class="text-muted small mb-0">Log in to manage Student and Teacher records.</p>
+<section class="it-panel mx-auto" style="max-width: 490px;">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// AUTH_GATEWAY :: LOGIN</span>
+        </div>
+        <span class="tech-tag"><span class="status-dot"></span>SECURE</span>
     </div>
 
-    <form method="post" novalidate class="glass-subcard p-4">
+    <div class="text-center mb-4">
+        <img src="{% static 'students/images/it_dept_logo.jpg' %}" alt="IT Department Student Management System Logo" class="emblem-hero mb-3">
+        <h2 class="fw-bold mb-1">System Sign In</h2>
+        <p class="text-muted small mb-0">Authenticate to access IT Department records.</p>
+    </div>
+
+    <form method="post" novalidate class="it-subpanel p-4">
         {% csrf_token %}
         {% if next %}
         <input type="hidden" name="next" value="{{ next }}">
         {% endif %}
         {{ form|crispy }}
         <div class="d-grid mt-4">
-            <button type="submit" class="btn btn-purple py-2">Login</button>
+            <button type="submit" class="btn btn-mono-primary py-2">Sign In &rarr;</button>
         </div>
     </form>
 
     <p class="text-center small text-muted mt-3 mb-0">
-        Don&rsquo;t have an account yet?
-        <a href="{% url 'register' %}" class="fw-semibold text-decoration-none" style="color: var(--accent-deep);">Register here</a>
+        No credentials yet?
+        <a href="{% url 'register' %}" class="fw-semibold text-white text-decoration-none border-bottom border-secondary pb-1">Register an account</a>
     </p>
 </section>
 {% endblock %}

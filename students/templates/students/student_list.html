@@ -1,27 +1,34 @@
 {% extends 'students/base.html' %}
 
-{% block title %}Student List | Student Management System{% endblock %}
+{% block title %}Students | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card">
+<section class="it-panel">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// DIRECTORY :: STUDENTS_TABLE</span>
+        </div>
+        <span class="tech-tag">{{ total_count }} RECORD{{ total_count|pluralize|upper }}</span>
+    </div>
+
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="pill-badge mb-2">{{ total_count }} Student{{ total_count|pluralize }} Found</span>
-            <h2 class="fw-bold mb-1">Student List</h2>
-            <p class="text-muted small mb-0">Create, filter, paginate, update, and delete student records in PostgreSQL.</p>
+            <h2 class="fw-bold mb-1">Student Directory</h2>
+            <p class="text-muted small mb-0">Query, filter, paginate, and manage enrolled IT Department student records.</p>
         </div>
-        <a href="{% url 'student_create' %}" class="btn btn-purple">+ Add Student</a>
+        <a href="{% url 'student_create' %}" class="btn btn-mono-primary">+ Add Student</a>
     </div>
 
     <!-- Filter & Search Form -->
-    <form method="get" class="glass-subcard p-3 mb-4">
+    <form method="get" class="it-subpanel p-3 mb-4">
         <div class="row g-2 align-items-end">
             <div class="col-md-4">
-                <label for="studentSearch" class="form-label small mb-1">Search</label>
+                <label for="studentSearch" class="form-label mb-1">Search</label>
                 <input type="text" id="studentSearch" name="q" value="{{ query }}" class="form-control" placeholder="ID, name, email, course...">
             </div>
             <div class="col-sm-6 col-md-3">
-                <label for="courseFilter" class="form-label small mb-1">Filter by Course</label>
+                <label for="courseFilter" class="form-label mb-1">Course</label>
                 <select id="courseFilter" name="course" class="form-select">
                     <option value="">All Courses</option>
                     {% for c in courses %}
@@ -30,7 +37,7 @@
                 </select>
             </div>
             <div class="col-sm-6 col-md-2">
-                <label for="yearFilter" class="form-label small mb-1">Year Level</label>
+                <label for="yearFilter" class="form-label mb-1">Year Level</label>
                 <select id="yearFilter" name="year_level" class="form-select">
                     <option value="">All Years</option>
                     {% for yr in year_levels %}
@@ -39,16 +46,16 @@
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-purple flex-grow-1">Filter</button>
-                <a href="{% url 'student_list' %}" class="btn btn-glass">Reset</a>
+                <button type="submit" class="btn btn-mono-primary flex-grow-1">Filter</button>
+                <a href="{% url 'student_list' %}" class="btn btn-mono-ghost">Reset</a>
             </div>
         </div>
     </form>
 
     <!-- Student Table -->
-    <div class="table-glass-wrap">
+    <div class="table-it-wrap">
         <div class="table-responsive">
-            <table class="table table-hover table-glass">
+            <table class="table table-hover table-it">
                 <thead>
                     <tr>
                         <th>Student ID</th>
@@ -65,23 +72,23 @@
                     <tr>
                         <td><span class="id-chip">{{ student.student_id }}</span></td>
                         <td>
-                            <div class="d-flex align-items-center gap-2 fw-semibold">
+                            <div class="d-flex align-items-center gap-2 fw-semibold text-white">
                                 <span class="avatar-chip">{{ student.name|slice:":1"|upper }}</span>
                                 <span>{{ student.name }}</span>
                             </div>
                         </td>
-                        <td>{{ student.age }}</td>
+                        <td class="mono">{{ student.age }}</td>
                         <td><span class="course-pill">{{ student.course }}</span></td>
-                        <td>Year {{ student.year_level }}</td>
-                        <td class="text-muted small">{{ student.email }}</td>
+                        <td class="mono">YR-{{ student.year_level }}</td>
+                        <td class="text-muted small mono">{{ student.email }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{% url 'student_update' student.pk %}" class="btn btn-sm btn-outline-primary rounded-3 me-1">Edit</a>
-                            <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger rounded-3">Delete</a>
+                            <a href="{% url 'student_update' student.pk %}" class="btn btn-mono-edit me-1">Edit</a>
+                            <a href="{% url 'student_delete' student.pk %}" class="btn btn-mono-delete">Delete</a>
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="7" class="text-center py-4 text-muted fw-semibold">No student found!</td>
+                        <td colspan="7" class="text-center py-4 text-muted mono">NO_RECORDS_FOUND</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -92,8 +99,8 @@
     <!-- Pagination -->
     {% if page_obj.paginator.num_pages > 1 %}
     <nav aria-label="Student pagination" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
-        <span class="small text-muted">
-            Page <strong>{{ page_obj.number }}</strong> of <strong>{{ page_obj.paginator.num_pages }}</strong>
+        <span class="mono small text-muted">
+            PAGE <strong class="text-white">{{ page_obj.number }}</strong> / <strong class="text-white">{{ page_obj.paginator.num_pages }}</strong>
         </span>
         <ul class="pagination mb-0">
             {% if page_obj.has_previous %}

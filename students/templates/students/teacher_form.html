@@ -1,24 +1,29 @@
 {% extends 'students/base.html' %}
 {% load crispy_forms_tags %}
 
-{% block title %}{{ form_title }} | Student Management System{% endblock %}
+{% block title %}{{ form_title }} | IT Department Student Management System{% endblock %}
 
 {% block content %}
-<section class="glass-card mx-auto" style="max-width: 680px;">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <div>
-            <span class="pill-badge mb-2">Teacher Form</span>
-            <h2 class="fw-bold mb-0">{{ form_title }}</h2>
+<section class="it-panel mx-auto" style="max-width: 680px;">
+    <div class="terminal-bar">
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+            <span class="ms-2" style="width:auto;height:auto;border:none;background:none;border-radius:0;">// TEACHER_RECORD :: EDITOR</span>
         </div>
-        <a href="{% url 'teacher_list' %}" class="btn btn-glass btn-sm">&larr; Back to List</a>
+        <a href="{% url 'teacher_list' %}" class="btn btn-mono-ghost btn-sm py-1">&larr; Back</a>
     </div>
 
-    <form method="post" novalidate class="glass-subcard p-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">{{ form_title }}</h2>
+        <p class="text-muted small mb-0">All fields are validated server-side before saving to PostgreSQL.</p>
+    </div>
+
+    <form method="post" novalidate class="it-subpanel p-4">
         {% csrf_token %}
         {{ form|crispy }}
         <div class="d-flex gap-2 mt-4">
-            <button type="submit" class="btn btn-purple">{{ submit_label }}</button>
-            <a href="{% url 'teacher_list' %}" class="btn btn-glass">Cancel</a>
+            <button type="submit" class="btn btn-mono-primary">{{ submit_label }}</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-mono-ghost">Cancel</a>
         </div>
     </form>
 </section>
